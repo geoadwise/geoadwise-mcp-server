@@ -22,7 +22,7 @@ Built with a **strict evidence-first, safety-first design**:
 Requires **Node.js 18+**. Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/wuxiansheng/geoadwise-mcp-server.git
+git clone https://github.com/geoadwise/geoadwise-mcp-server.git
 cd geoadwise-mcp-server
 npm ci
 ```
@@ -115,5 +115,5 @@ npm test
 - **GeoAdwise Platform**: https://www.geoadwise.com
 - **Pricing & Three-Pool Quotas**: https://www.geoadwise.com/pricing
 - **Help Center**: https://www.geoadwise.com/help
-- **WordPress & WooCommerce Plugin**: https://github.com/wuxiansheng/geoadwise-wordpress
+- **WordPress & WooCommerce Plugin**: https://github.com/geoadwise/geoadwise-wordpress
 - **License**: [MIT](LICENSE)
