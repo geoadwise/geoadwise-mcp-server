@@ -1,6 +1,6 @@
 {
   "name": "@geoadwise/mcp-server",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "GeoAdwise 标准 MCP Server 与 AI 工作流接入包（适配 Claude Code / Claude Desktop / Cursor / Codex / Dify / Coze）",
   "main": "mcp-server.js",
   "bin": {

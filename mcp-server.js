@@ -19,7 +19,7 @@ function assertSafeApiBase(rawBase) {
 
 const server = new McpServer({
   name: 'geoadwise-mcp',
-  version: '1.1.0',
+  version: '1.2.0',
 });
 registerReadTools(server, { apiBase: API_BASE, apiKey: API_KEY });
 registerActionProposalTool(server, { apiBase: API_BASE, apiKey: API_KEY });

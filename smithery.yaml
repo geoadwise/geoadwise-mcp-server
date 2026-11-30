@@ -1,0 +1,26 @@
+# Smithery configuration for GeoAdwise MCP Server
+# https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - geoApiKey
+    properties:
+      geoApiKey:
+        type: string
+        description: "Your GeoAdwise API Key (create at https://www.geoadwise.com/app/api-keys with geo:read or geo-skill scope)."
+      geoApiBase:
+        type: string
+        default: "https://api.geoadwise.com/api/v1"
+        description: "GeoAdwise API base URL (HTTPS required for remote endpoints)."
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['mcp-server.js'],
+      env: {
+        GEO_API_KEY: config.geoApiKey,
+        GEO_API_BASE: config.geoApiBase || 'https://api.geoadwise.com/api/v1'
+      }
+    })
