@@ -1,4 +1,4 @@
-# GeoAdwise MCP Server & Workflow Toolkit (`@geoadwise/mcp-server`)
+# GeoAdwise MCP Server (`@geoadwise/mcp-server`)
 
 English | [简体中文](README.zh-CN.md)
 
@@ -12,17 +12,16 @@ English | [简体中文](README.zh-CN.md)
   <img width="380" height="200" src="https://glama.ai/mcp/servers/geoadwise/geoadwise-mcp-server/badges/card.svg" alt="GeoAdwise MCP Server MCP server" />
 </a>
 
-Official Model Context Protocol (MCP) server and OpenAPI 3.1 workflow toolkit for **[GeoAdwise](https://www.geoadwise.com)** — a verifiable **GEO (Generative Engine Optimization)** and **AI Search Visibility** platform supporting both global and Chinese AI engines (ChatGPT, Perplexity, DeepSeek, Doubao, Qwen, etc.).
+Official Model Context Protocol (MCP) server for **[GeoAdwise](https://www.geoadwise.com)** — built for **Claude (Claude Code / Claude Desktop)**, **OpenAI Codex**, **WorkBuddy**, and **Cursor** to inspect verifiable **GEO (Generative Engine Optimization)** evidence and run content optimization without runaway agent spend.
 
 Built with a **strict evidence-first, safety-first design**:
-- **6 Read-Only Evidence Tools**: Inspect saved brand visibility projects, real answer samples, source URLs, rule-based diagnoses, reports, and task states — **zero collection triggers, zero model billing, zero quota deduction**.
+- **6 Read-Only Evidence Tools**: Inspect saved brand visibility projects, sampled AI answers, source URLs, deterministic rule-based diagnoses, reports, and task states — **zero collection triggers, zero LLM calls, zero quota deduction**.
 - **Human-in-the-Loop Proposal Tool (`propose_agent_action`)**: Creates pending resample or rewrite-draft proposals only. Never exposes `approve` or `execute` tools; humans review and confirm inside the GeoAdwise web app.
-- **Content Optimization Tool (`geo_optimize`)**: Explicitly marked non-read-only (`geo-skill` scope) for GEO rewrites, Schema.org JSON-LD generation, and citation suggestions.
-- **Dify / Coze / n8n / Feishu Ready**: Ships a ready-to-import OpenAPI 3.1 specification ([`integrations/geoadwise-openapi-dify-coze.yaml`](integrations/geoadwise-openapi-dify-coze.yaml)) for visual AI workflow builders.
+- **Content Optimization Tool (`geo_optimize`)**: Explicitly marked non-read-only (`geo-skill` scope) for GEO rewrites, Schema.org JSON-LD generation, and citation suggestions (model evaluation scores are clearly distinguished from live search citations).
 
 ---
 
-## Quick Start (MCP Clients)
+## Quick Start (Claude / Codex / WorkBuddy / Cursor)
 
 Requires **Node.js 18+**. Clone the repository and install dependencies:
 
@@ -37,7 +36,7 @@ Create a scoped API key at **[GeoAdwise API Keys](https://www.geoadwise.com/app/
 - Create human-approved proposals: `geo:actions:propose`
 - Run content rewrite & JSON-LD optimization: `geo-skill`
 
-### Claude Code
+### 1. Claude Code
 
 ```bash
 claude mcp add geoadwise \
@@ -46,9 +45,27 @@ claude mcp add geoadwise \
   -- node /absolute/path/to/geoadwise-mcp-server/mcp-server.js
 ```
 
-### Cursor / Claude Desktop
+### 2. OpenAI Codex CLI (`~/.codex/config.toml`)
 
-Add to `.cursor/mcp.json` or `claude_desktop_config.json`:
+```toml
+[mcp_servers.geoadwise]
+command = "node"
+args = ["/absolute/path/to/geoadwise-mcp-server/mcp-server.js"]
+
+[mcp_servers.geoadwise.env]
+GEO_API_BASE = "https://api.geoadwise.com/api/v1"
+GEO_API_KEY = "<YOUR_GEO_API_KEY>"
+```
+
+### 3. WorkBuddy (Desktop AI Agent)
+
+1. Open **WorkBuddy** → go to **Experts · Skills · Connectors** (`专家 · 技能 · 连接器`) → click **Custom Connector** (`自定义连接器`).
+2. Select **Stdio** transport, set command to `node`, args to `["/absolute/path/to/geoadwise-mcp-server/mcp-server.js"]`, and add environment variables `GEO_API_BASE=https://api.geoadwise.com/api/v1` and `GEO_API_KEY=<YOUR_GEO_API_KEY>`.
+3. Click **Enable / Trust** and start querying your GEO runs directly in chat.
+
+### 4. Claude Desktop / Cursor
+
+Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 
 ```json
 {
@@ -65,28 +82,6 @@ Add to `.cursor/mcp.json` or `claude_desktop_config.json`:
 }
 ```
 
-### OpenAI Codex CLI (`~/.codex/config.toml`)
-
-```toml
-[mcp_servers.geoadwise]
-command = "node"
-args = ["/absolute/path/to/geoadwise-mcp-server/mcp-server.js"]
-
-[mcp_servers.geoadwise.env]
-GEO_API_BASE = "https://api.geoadwise.com/api/v1"
-GEO_API_KEY = "<YOUR_GEO_API_KEY>"
-```
-
----
-
-## Dify / Coze / n8n Integration (OpenAPI 3.1)
-
-Import [`integrations/geoadwise-openapi-dify-coze.yaml`](integrations/geoadwise-openapi-dify-coze.yaml) directly into **Dify Custom Tools**, **Coze Plugins**, or **n8n**:
-- **Server URL**: `https://api.geoadwise.com/api/v1`
-- **Auth**: API Key in Header (`X-API-Key`)
-
-For detailed step-by-step screenshots and workflow templates in Chinese (including Feishu Bitable automation), see [README.zh-CN.md](README.zh-CN.md).
-
 ---
 
 ## Available Tools & Required Scopes
@@ -101,6 +96,14 @@ For detailed step-by-step screenshots and workflow templates in Chinese (includi
 | `get_agent_action` / `getAgentAction` | `geo:actions:read` | Yes | View approval status and in-app approval URL for a proposed action |
 | `propose_agent_action` / `proposeAgentAction` | `geo:actions:propose` | No (proposal only) | Create a pending `RESAMPLE` or `CREATE_DRAFT` proposal requiring web approval |
 | `geo_optimize` / `optimizeGeoContent` | `geo-skill` | No (metered) | Generate GEO content rewrites, Schema.org JSON-LD, and citation suggestions |
+
+---
+
+## Other Integrations (OpenAPI 3.1 & CLI)
+
+- **OpenAPI 3.1 Spec**: [`integrations/geoadwise-openapi-dify-coze.yaml`](integrations/geoadwise-openapi-dify-coze.yaml) is included for teams using OpenAPI-compatible tools (n8n, Dify, Coze, or custom HTTP automations) with `X-API-Key` header authentication.
+- **CLI Script**: Run `GEO_API_KEY=<key> node scripts/geo-optimize.js -f article.md -l standard` directly from your terminal.
+- **Chinese Guide**: See [README.zh-CN.md](README.zh-CN.md) for Chinese setup instructions covering Claude, Codex, WorkBuddy, and Doubao/Qwen GEO workflows.
 
 ---
 
