@@ -6,6 +6,11 @@ English | [简体中文](README.zh-CN.md)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933.svg)](https://nodejs.org/)
 [![MCP](https://img.shields.io/badge/MCP-Stdio%20Server-black.svg)](https://modelcontextprotocol.io/)
 [![Website](https://img.shields.io/badge/GeoAdwise-www.geoadwise.com-2563eb.svg)](https://www.geoadwise.com/products/geo)
+[![GeoAdwise MCP Server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/geoadwise/geoadwise-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/geoadwise/geoadwise-mcp-server)
+
+<a href="https://glama.ai/mcp/servers/geoadwise/geoadwise-mcp-server">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/geoadwise/geoadwise-mcp-server/badges/card.svg" alt="GeoAdwise MCP Server MCP server" />
+</a>
 
 Official Model Context Protocol (MCP) server and OpenAPI 3.1 workflow toolkit for **[GeoAdwise](https://www.geoadwise.com)** — a verifiable **GEO (Generative Engine Optimization)** and **AI Search Visibility** platform supporting both global and Chinese AI engines (ChatGPT, Perplexity, DeepSeek, Doubao, Qwen, etc.).
 
@@ -112,6 +117,7 @@ npm test
 
 ## Links
 
+- **Glama MCP Directory**: https://glama.ai/mcp/servers/geoadwise/geoadwise-mcp-server
 - **GeoAdwise Platform**: https://www.geoadwise.com
 - **Pricing & Three-Pool Quotas**: https://www.geoadwise.com/pricing
 - **Help Center**: https://www.geoadwise.com/help
